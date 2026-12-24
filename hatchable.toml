@@ -1,0 +1,55 @@
+[ai]
+required = true
+providers = ["google"]
+description = "21FX Gemini analysis for XAUUSD and BTCUSD with optional Google Search grounding and Python checks; calendar reference is Forex Factory official page."
+
+[[secret]]
+name = "EXNESS_API_KEY"
+required = false
+description = "Exness read-only Trading API key; never put credentials in browser."
+
+[[secret]]
+name = "EXNESS_PRIVATE_KEY"
+required = false
+description = "Exness Ed25519 private signing key; store only in project secrets."
+
+[[secret]]
+name = "EXNESS_ACCOUNT_ID"
+required = false
+description = "Exness account identifier if API access is enabled."
+
+[[secret]]
+name = "EXNESS_DISCOVERY_BASE_URL"
+required = false
+description = "Exness API gateway hostname."
+
+[[secret]]
+name = "MT5_BRIDGE_TOKEN"
+required = false
+description = "Bearer token for the 21FX MT5 Expert Advisor bridge. Generate a long random token and store it in Project Setup Secrets; use the same value in the EA input."
+
+[[secret]]
+name = "TELEGRAM_BOT_TOKEN"
+required = false
+description = "Telegram bot token for sending private 21FX market reports. Store only in project Setup secrets."
+
+[[secret]]
+name = "GROQ_API_KEY"
+required = false
+description = "Groq API key for the optional 21FX AI provider fallback. Store only in Project Setup Secrets."
+
+[[secret]]
+name = "OPENROUTER_API_KEY"
+required = false
+description = "OpenRouter API key for the optional 21FX AI fallback using free model routing. Store only in Project Setup Secrets; free model requests are rate-limited."
+
+[[config]]
+name = "telegram_chat_id"
+type = "string"
+label = "Telegram Chat ID"
+help = "Chat tujuan laporan 21FX. Gunakan chat ID numerik Telegram."
+default = "1378738075"
+
+[[cron]]
+path = "/api/jobs/market-intelligence"
+schedule = "0 * * * *"
